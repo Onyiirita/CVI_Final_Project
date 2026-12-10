@@ -94,3 +94,16 @@ Python version: 3.11.9
 
 ## Repository
 https://github.com/Onyiirita/CVI_Final_Project
+
+## Training graphs and evaluation
+
+![Steering balance](evaluation/steering_balance.png)
+![Training and validation loss](evaluation/training_loss.png)
+
+The original data contained about 4,400 near-zero steering samples. Balancing reduced this group to 1,000 samples. However, turning samples remained limited, so the dataset was still uneven.
+
+Over 20 epochs, training mean squared error decreased from approximately 0.114 to 0.056. Validation error fluctuated between approximately 0.050 and 0.082 and ended near 0.072. Validation performance did not improve consistently as training error decreased. This suggests limited generalization and possible overfitting.
+
+The testing script loads model.h5, which contains the final epoch weights for this experiment. The best validation checkpoint is saved separately as best_model.keras.
+
+With a target speed of 2 and gentler throttle, the car travelled a long distance before getting stuck. It did not complete a full lap. More turning and recovery examples are needed.

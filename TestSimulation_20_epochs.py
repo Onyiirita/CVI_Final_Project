@@ -14,7 +14,7 @@ import cv2
 
 sio = SimulatorServer(logger=False, engineio_logger=False)
 app = Flask(__name__) #__main__
-maxSpeed = 5
+maxSpeed = 2
 
 def preProcessing(img):
     img = img[60:135, :, :]
@@ -34,7 +34,7 @@ def telemetry(sid, data):
     image = preProcessing(image)
     image = np.array([image])
     steering = float(model.predict(image, verbose=0))
-    throttle = 1.0 - speed/maxSpeed
+    throttle = float(np.clip(0.15 * (1.0 - speed/maxSpeed), -0.2, 0.15))
     print(f'{throttle}, {steering}, {speed}')
     sendControl(steering, throttle)
 
@@ -55,6 +55,9 @@ if __name__ == "__main__":
     model = load_model('outputs_20_epochs/model.h5', compile=False)
     app = socketio.Middleware(sio, app)
     eventlet.wsgi.server(eventlet.listen(('', 4567)), app)
+
+
+
 
 
 
