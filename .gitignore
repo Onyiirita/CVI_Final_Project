@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data*/
+outputs*/
+*.zip
+*.mp4
+.env
