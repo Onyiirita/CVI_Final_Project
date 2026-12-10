@@ -82,3 +82,15 @@ This source package contains 16 Python scripts, the exported requirements, and t
 Supply the screen recording separately and provide the original Git repository URL with its existing contribution history. Include the relevant saved model to allow inference without retraining. Confirm which testing script/model was used in the submitted video; the run instructions above describe the supplied 20-epoch script, but the video-to-model pairing has not yet been confirmed.
 
 Before submission, record the exact Python version, add group member names and their actual contributions, and provide the repository URL. Do not replace the original repository history with this ZIP.
+
+## Student and contribution
+Name: Onyinyechi Rita Ngaokere
+Submission: Individual project
+
+I worked on data collection, preprocessing, model training, simulator testing, and documentation.
+
+## Confirmed environment
+Python version: 3.11.9
+
+## Repository
+https://github.com/Onyiirita/CVI_Final_Project
